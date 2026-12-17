@@ -25,9 +25,21 @@ func run() error {
 		addr = ":" + v
 	}
 
+	var bggApiKey = os.Getenv("BGG_API_TOKEN")
+	var bggApiUrl = os.Getenv("BGG_API_HOST")
+
+	if bggApiUrl == "" || bggApiKey == "" {
+		log.Fatal("Board Game Geek integration not possible with provided config")
+	}
+
+	allowedOrigin := os.Getenv("CORS_ALLOWED_ORIGIN")
+	if allowedOrigin == "" {
+		allowedOrigin = "http://localhost:3000"
+	}
+
 	srv := &http.Server{
 		Addr:         addr,
-		Handler:      httpapi.NewRouter(),
+		Handler:      httpapi.NewRouter(allowedOrigin),
 		ReadTimeout:  5 * time.Second,
 		WriteTimeout: 10 * time.Second,
 	}

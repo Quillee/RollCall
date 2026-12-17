@@ -1,19 +1,21 @@
-import { A, type RouteSectionProps } from "@solidjs/router"
-import { Meeple } from "@rollc-ui/Meeple"
+import { type RouteSectionProps } from "@solidjs/router"
+import { QueryClient, QueryClientProvider } from "@tanstack/solid-query"
+import { Header } from "@rollc-ui/Header"
+import Footer from "@rollc-ui/Footer"
+
+const queryClient = new QueryClient()
+const NAV_ITEMS = ["Games", "Nights", "Reviews", "Members"]
 
 export function App(props: RouteSectionProps) {
   return (
-    <div class="min-h-screen bg-bg text-ink">
-      <header class="border-b border-line">
-        <div class="mx-auto flex max-w-page items-center justify-between px-gutter py-6">
-          <A href="/" class="flex items-center gap-3 font-display text-heading-md text-ink">
-            <Meeple size={28} class="text-accent" />
-            RollCall
-          </A>
-          <span class="label text-dim">Board game nights</span>
-        </div>
-      </header>
-      <main class="mx-auto max-w-page px-gutter py-14">{props.children}</main>
+    <div class="min-h-screen h-screen bg-bg text-ink flex-col justify-between">
+      <Header items={NAV_ITEMS} />
+      <main class="mx-auto max-w-page px-gutter py-14">
+        <QueryClientProvider client={queryClient}>
+          {props.children}
+        </QueryClientProvider>
+      </main>
+      <Footer />
     </div>
   )
 }

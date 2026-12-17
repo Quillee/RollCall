@@ -16,7 +16,7 @@ export function Input(props: InputProps) {
       </Show>
       <input
         class={cx(
-          "w-full rounded border border-line bg-surface text-ink text-body px-3.5 py-2.5 placeholder:text-dim outline-none focus:border-accent focus:ring-2 focus:ring-accent-soft transition-colors duration-200",
+          "w-full rounded border border-line bg-surface-2 text-ink text-body px-3.5 py-2.5 placeholder:text-dim outline-none border-accent focus:ring-2 focus:ring-accent-soft transition-colors duration-200",
           l.class,
         )}
         {...rest}

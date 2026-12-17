@@ -12,7 +12,7 @@
 
 @custom-variant beige (&:where([data-theme="beige"], [data-theme="beige"] *));
 @custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
-@custom-variant dark  (&:where([data-theme="dark"],  [data-theme="dark"] *));
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme inline {
   /* semantic colors → bg-bg, bg-surface, text-ink, border-line, bg-accent, text-on-accent … */
@@ -107,20 +107,69 @@
 }
 
 /* Hex utilities */
-@utility clip-hex      { clip-path: var(--mc-clip-hex); }
-@utility clip-hex-flat { clip-path: var(--mc-clip-hex-flat); }
-@utility clip-hex-wide { clip-path: var(--mc-clip-hex-wide); }
-@utility hex-row       { display: flex; margin-top: var(--mc-hex-row-overlap); }
-@utility hex-row-shift { margin-left: var(--mc-hex-row-shift); }
-@utility board-fade    { -webkit-mask-image: var(--mc-board-fade); mask-image: var(--mc-board-fade); }
+@utility clip-hex {
+  clip-path: var(--mc-clip-hex);
+}
+
+@utility clip-hex-flat {
+  clip-path: var(--mc-clip-hex-flat);
+}
+
+@utility clip-hex-wide {
+  clip-path: var(--mc-clip-hex-wide);
+}
+
+@utility hex-row {
+  display: flex;
+  margin-top: var(--mc-hex-row-overlap);
+}
+
+@utility hex-row-shift {
+  margin-left: var(--mc-hex-row-shift);
+  margin-top: var(--mc-hex-row-overlap);
+}
+
+@utility board-fade {
+  -webkit-mask-image: var(--mc-board-fade);
+  mask-image: var(--mc-board-fade);
+}
 
 /* Type recipes (compose the primitives) */
-@utility label      { font-family: var(--mc-font-mono); font-size: var(--mc-text-label); letter-spacing: var(--mc-tracking-label); text-transform: uppercase; }
-@utility label-sm   { font-family: var(--mc-font-mono); font-size: var(--mc-text-label-sm); letter-spacing: var(--mc-tracking-label-sm); text-transform: uppercase; }
-@utility eyebrow    { font-family: var(--mc-font-mono); font-size: var(--mc-text-eyebrow); letter-spacing: var(--mc-tracking-eyebrow); text-transform: uppercase; }
+@utility label {
+  font-family: var(--mc-font-mono);
+  font-size: var(--mc-text-label);
+  letter-spacing: var(--mc-tracking-label);
+  text-transform: uppercase;
+}
+
+@utility label-sm {
+  font-family: var(--mc-font-mono);
+  font-size: var(--mc-text-label-sm);
+  letter-spacing: var(--mc-tracking-label-sm);
+  text-transform: uppercase;
+}
+
+@utility eyebrow {
+  font-family: var(--mc-font-mono);
+  font-size: var(--mc-text-eyebrow);
+  letter-spacing: var(--mc-tracking-eyebrow);
+  text-transform: uppercase;
+}
 
 @layer base {
-  html { background: var(--mc-bg); color: var(--mc-ink); font-family: var(--mc-font-sans); -webkit-font-smoothing: antialiased; }
-  a { color: var(--mc-accent); text-decoration: none; }
-  a:hover { color: var(--mc-plum); }
+  html {
+    background: var(--mc-bg);
+    color: var(--mc-ink);
+    font-family: var(--mc-font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: var(--mc-accent);
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--mc-plum);
+  }
 }

@@ -1,4 +1,4 @@
-import { HexTile } from "@rollc-ui/HexTile"
+import { HexTile } from "@rollc-ui/HexBoard"
 import { Label } from "@rollc-ui/Label"
 
 export type StatHexProps = { value: string; label: string; accent?: boolean }

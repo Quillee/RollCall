@@ -2,7 +2,7 @@ import { splitProps, Show, type JSX } from "solid-js"
 import { cx } from "@rollc-util/cx"
 import { Meeple } from "@rollc-ui/Meeple"
 
-type HexKind =
+export type HexKind =
   | "nav"
   | "live"
   | "note"
@@ -13,15 +13,10 @@ type HexKind =
   | "plain"
   | "empty"
 
-type HexSize = "md" | "sm" | "lg"
-
 export type HexTileProps = JSX.HTMLAttributes<HTMLDivElement> & {
   /** nav = surface tile with ring; live = terracotta; note = plum quote; stat/stat-accent = small figures; forest/mountain/plain = terrain; empty = meeple placeholder */
-  kind?: HexKind
-  /** md 148×171 (board), sm 118×102 (stats), lg 186×161 (cluster) */
-  size?: HexSize
-  /** flat-top orientation (for loose clusters, not tessellated boards) */
-  flat?: boolean
+  kind?: HexKind;
+  img?: string;
 }
 
 const Tree = () => (
@@ -38,12 +33,6 @@ const Mountain = () => (
   </svg>
 )
 
-const sizeCls: Record<HexSize, string> = {
-  md: "w-hex-w h-hex-h",
-  sm: "w-hex-w-sm h-hex-h-sm",
-  lg: "w-hex-w-lg h-hex-h-lg",
-}
-
 const kindCls: Record<HexKind, string> = {
   nav: "bg-surface shadow-tile-ring text-ink cursor-pointer hover:bg-accent-soft",
   live: "bg-accent text-on-accent cursor-pointer",
@@ -56,16 +45,13 @@ const kindCls: Record<HexKind, string> = {
   empty: "bg-surface-2 text-dim",
 }
 
-/** One hexagon. Pointy-top (tessellates in HexBoard rows) or flat-top (standalone clusters). */
 export function HexTile(props: HexTileProps) {
-  const [l, rest] = splitProps(props, ["kind", "size", "flat", "class", "children"])
+  const [l, rest] = splitProps(props, ["kind", "img", "class", "children"])
   const kind = () => l.kind ?? "nav"
   return (
     <div
       class={cx(
-        "shrink-0 flex flex-col items-center justify-center gap-[5px] transition-colors duration-200 ease-club",
-        l.flat ? "clip-hex-flat" : "clip-hex",
-        sizeCls[l.size ?? "md"],
+        "shrink-0 flex flex-col items-center clip-hex w-hex-w h-hex-h justify-center gap-[5px] transition-colors duration-200 ease-club",
         kindCls[kind()],
         l.class,
       )}
@@ -84,3 +70,4 @@ export function HexTile(props: HexTileProps) {
     </div>
   )
 }
+

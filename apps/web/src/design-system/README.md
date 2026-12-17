@@ -2,22 +2,18 @@
 
 Design system for **Meeple Club**, a website for a local board game club open to newcomers: game lookup, night scheduling (RSVP), and anonymous reviews and short "notes" on games. Built for a SolidJS + Tailwind application.
 
-Source: the landing and game-detail mocks in `../Meeple Club.dc.html` (turn 2a is the reference landing; 1c the game detail). No external brand assets were provided; the meeple mark and terrain glyphs in `assets/` were drawn for the mocks.
+Source: the landing and game-detail mocks in `../Meeple Club.dc.html` (turn 2a is the reference landing; 1c the game detail).
 
 ## Index
-- `styles.css` — plain-CSS entry (imports every token file). Use this if you are not on Tailwind.
-- `tailwind/theme.css` — **Tailwind v4** entry (`@theme inline`, mode variants, hex utilities). Import this instead of `tailwindcss`.
-- `tailwind/tailwind.config.js` — Tailwind v3 equivalent.
+- `theme.css` — **Tailwind v4** entry (`@theme inline`, mode variants, hex utilities). Imported once, in `src/index.tsx`. Import this instead of `tailwindcss` directly.
 - `tokens/` — `colors`, `typography`, `spacing` (incl. hex geometry), `shape` (radii, clip paths, fade mask), `motion`, `fonts`.
-- `components/solid/` — SolidJS components: Meeple, Button, Label, HexTile, HexBoard, Card, NoteCard, Stars/Rating, StatHex, GameRow, ThemeSwitch, Input, Header. Each has a `.d.ts` and `.prompt.md`.
-- `guidelines/` — foundation specimen cards.
-- `assets/` — `meeple.svg`, `terrain-tree.svg`, `terrain-mountain.svg`.
-- `SKILL.md` — agent skill entry point.
+
+The SolidJS components that consume these tokens (`Meeple`, `Button`, `Label`, `HexTile`, `HexBoard`, `Card`, `NoteCard`, `Stars`, `StatHex`, `GameRow`, `ThemeSwitch`, `Input`, `Header`) live in `../components/`, not under here. The `Meeple` mark and terrain glyphs (tree, mountain) are drawn inline in `Meeple.tsx` and `HexTile.tsx` as SVG paths rather than pulled from separate asset files — there's no `assets/` folder in this design system.
 
 ## Using it
-```css
-/* src/index.css (Tailwind v4) */
-@import "./design-system/tailwind/theme.css";
+```ts
+// src/index.tsx
+import "./design-system/theme.css"
 ```
 ```html
 <html data-theme="beige">  <!-- beige | light | dark -->
@@ -52,16 +48,16 @@ Three first-class modes, switched by `data-theme` on `<html>`. **Beige is the de
 - **Layout.** Left-aligned editorial column beside the board on the landing; two-column panels split by a 1px line with the right panel on `surface`; game detail uses a 300px cover column.
 
 ## Iconography
-- The **Meeple** (`assets/meeple.svg`) is the only brand mark; fill via `currentColor`. Sizes 22–30px. It appears in the header, empty states, loading, and the "free table" hex.
-- Terrain glyphs (`terrain-tree.svg`, `terrain-mountain.svg`) are 40px flat shapes used only inside hex tiles.
+- The **Meeple** mark, drawn inline in `../components/Meeple.tsx`, is the only brand mark; fill via `currentColor`. Sizes 22–30px. It appears in the header, empty states, loading, and the "free table" hex.
+- Terrain glyphs (tree, mountain), drawn inline in `../components/HexBoard/HexTile.tsx`, are ~40px flat shapes used only inside hex tiles.
 - UI icons: the mocks use a handful of 1.7px-stroke line glyphs (list, calendar, speech bubble). For the app use **Lucide** (`lucide-solid`) at 24px, stroke 1.75 — closest match. Icons are colored `accent`, `plum` or `ink`, never `dim`.
 - Unicode used as iconography: `★ ☆` for ratings, `→` for links, `·` as separator.
 - No emoji.
 
 ## Intentional additions
-- `Label`, `Stars/Rating`, `StatHex`, `GameRow` are extracted from repeated patterns in the mocks rather than defined as components there.
+- `Label`, `Stars`, `StatHex`, `GameRow` are extracted from repeated patterns in the mocks rather than defined as components there.
 - `Input` is not shown in the mocks; styled to match cards (line border, accent focus).
 
 ## Caveats
-- Fonts load from Google Fonts; self-host for production.
+- Fonts load from Google Fonts (`tokens/fonts.css`); self-host for production.
 - Color contrast: `dim` on `bg` in beige mode is ~4.6:1 (AA for body); use `ink` for text under 13px on colored tiles.
