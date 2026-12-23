@@ -5,9 +5,9 @@ task: database-foundation
 prd: database-foundation
 project: "[[bgg_prices/project-rollcall|Project RollCall]]"
 feature: 1
-status: in-progress
+status: done
 created: 2026-12-09
-updated: 2026-12-18
+updated: 2026-12-22
 settings:
   grill: quick
   own: most
@@ -22,7 +22,7 @@ tags:
 # Database foundation
 
 > [!info] Next up
-> 08 Startup wiring. Owner: claude. The last task in this PRD.
+> Nothing. Every task is done. Next: `/project-status next` to update the roadmap and pick the next feature.
 
 ## Tasks
 
@@ -35,7 +35,7 @@ tags:
 | 05 | Games migration | you | 04 | done | [[bgg_prices/database-foundation/05.04-games-migration\|05 Games migration]] | First real table, per the M1 data model below |
 | 06 | Shared Game type | claude | 05 | done | n/a | Go domain type and its api-contract mirror. Review: None, mechanical |
 | 07 | Games queries | you | 05, 06 | done | [[bgg_prices/database-foundation/07.05.06-games-queries\|07 Games queries]] | Upsert by BGG id, manual create, get, list |
-| 08 | Startup wiring | claude | 04 | not-started | n/a | DB_PATH config, open on startup, close on shutdown, fail fast. Review: Light, startup path with existing tests. Also add sql to air's include_ext so migration edits restart the dev server |
+| 08 | Startup wiring | claude | 04 | done | n/a | DB_PATH config, open on startup, close on shutdown, fail fast. Review: Light, startup path with existing tests. Also add sql to air's include_ext so migration edits restart the dev server |
 
 ### Dependency tree
 
@@ -193,3 +193,4 @@ Prior art: [[old_docs/database/Implementation Plan|Implementation Plan]] and [[o
 - 2026-12-18: `games.playing_time_minutes` replaced by `min_playing_time_minutes` and `max_playing_time_minutes` at the user's request, matching BGG's minplaytime and maxplaytime.
 - 2026-12-21: `games.add_description` added by the user: admin notes, a feature planned for after M1. The column exists in M1; the Go and TypeScript types and the queries leave it out.
 - 2026-12-22: 07 Games queries done, all tests green. Optional pagination and sorting deferred to later at the user's request.
+- 2026-12-22: 08 Startup wiring done: DB_PATH (default data/rollc.sqlite), open and migrate on startup, close on shutdown, exit on failure, air reloads on .sql changes. Three tests, two mutation checks, and a real run against a scratch database. Feature complete.

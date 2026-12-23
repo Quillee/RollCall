@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"errors"
+	"fmt"
 	"log"
 	"net/http"
 	"os"
@@ -11,7 +12,18 @@ import (
 	"time"
 
 	"rollc/internal/httpapi"
+	"rollc/internal/store"
 )
+
+// defaultDBPath is relative to the server's working directory; *.sqlite is git-ignored.
+const defaultDBPath = "data/rollc.sqlite"
+
+func dbPath() string {
+	if v := os.Getenv("DB_PATH"); v != "" {
+		return v
+	}
+	return defaultDBPath
+}
 
 func main() {
 	if err := run(); err != nil {
@@ -36,6 +48,20 @@ func run() error {
 	if allowedOrigin == "" {
 		allowedOrigin = "http://localhost:3000"
 	}
+
+	openCtx, cancelOpen := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancelOpen()
+	path := dbPath()
+	st, err := store.Open(openCtx, path)
+	if err != nil {
+		return fmt.Errorf("open store at %s: %w", path, err)
+	}
+	defer func() {
+		if err := st.Close(); err != nil {
+			log.Printf("close store: %v", err)
+		}
+	}()
+	log.Printf("database ready at %s", path)
 
 	srv := &http.Server{
 		Addr:         addr,
