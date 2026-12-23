@@ -4,6 +4,9 @@ SHELL := /usr/bin/env bash
 
 .PHONY: install dev dev-web dev-server build typecheck test fmt vet clean
 
+# Exports server/.env (if present) into the shell that starts air; air itself does not load it.
+RUN_AIR := cd server && if [ -f .env ]; then set -a; . ./.env; set +a; fi && air
+
 install:
 	yarn install
 
@@ -11,7 +14,7 @@ install:
 dev:
 	@trap 'kill 0' EXIT INT TERM; \
 	yarn workspace web dev & \
-	(cd server && air) & \
+	($(RUN_AIR)) & \
 	wait
 
 dev-web:
@@ -19,7 +22,7 @@ dev-web:
 
 ## Rebuilds and restarts the server on save; see server/.air.toml.
 dev-server:
-	cd server && air
+	$(RUN_AIR)
 
 build:
 	yarn build

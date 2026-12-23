@@ -11,6 +11,7 @@ import (
 	"syscall"
 	"time"
 
+	"rollc/internal/auth"
 	"rollc/internal/httpapi"
 	"rollc/internal/store"
 )
@@ -48,6 +49,12 @@ func run() error {
 	if allowedOrigin == "" {
 		allowedOrigin = "http://localhost:3000"
 	}
+
+	adminCfg, err := auth.LoadConfig(os.Getenv)
+	if err != nil {
+		return fmt.Errorf("admin config: %w", err)
+	}
+	log.Printf("admin config loaded (development=%v)", adminCfg.Development)
 
 	openCtx, cancelOpen := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancelOpen()

@@ -1,6 +1,6 @@
 root = "."
 tmp_dir = "tmp"
-env_files = [".env"]
+# .env is loaded by the Makefile (make dev / make dev-server), not by air.
 
 [build]
   cmd = "go build -o ./tmp/main ./cmd/server"
