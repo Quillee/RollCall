@@ -17,7 +17,7 @@ tags:
 # RollCall
 
 > [!info] Next up
-> F02 Admin account is planning: [[bgg_prices/admin-account/prd-admin-account|F02 PRD]]. Next: claude pass pending: 01, 06, 07, 08, 09. Run /step-by-step resume admin-account.
+> F02 Admin account is in-progress: [[bgg_prices/admin-account/prd-admin-account|F02 PRD]]. Next: 02 Admin setup command (you), step 1. Run /step-by-step resume admin-account.
 
 ## Vision
 
@@ -44,7 +44,7 @@ RollCall is the home page for our board gaming group. Anyone in the group can br
 | # | Feature | Milestone | Priority | Depends on | Status | PRD | Notes |
 |---|---------|-----------|----------|------------|--------|-----|-------|
 | F01 | Database foundation | M1 | P1 | none | done | [[bgg_prices/database-foundation/prd-database-foundation\|F01 PRD]] | SQLite store, embedded migrations on startup, games table. Prior art in old_docs/database |
-| F02 | Admin account | M1 | P1 | none | planning | [[bgg_prices/admin-account/prd-admin-account\|F02 PRD]] | Single admin login guarding every write except reviews |
+| F02 | Admin account | M1 | P1 | none | in-progress | [[bgg_prices/admin-account/prd-admin-account\|F02 PRD]] | Single admin login guarding every write except reviews |
 | F03 | Collection management | M1 | P1 | F01, F02 | not-started | n/a | Admin BGG collection import plus manual add, edit, remove |
 | F04 | Collection browser | M1 | P1 | F01 | not-started | n/a | Public game list and game detail pages |
 | F05 | Anonymous reviews | M1 | P1 | F02, F04 | not-started | n/a | Rating and comment on game detail, rate limited, admin removal |
