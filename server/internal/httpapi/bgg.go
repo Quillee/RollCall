@@ -6,7 +6,7 @@ import (
 )
 
 type MBggApi struct {
-	client *http.Client
+	client    *http.Client
 	bggApiKey string
 	bggApiUrl string
 }
@@ -35,4 +35,3 @@ func (mBggApi *MBggApi) getCollection(w http.ResponseWriter, r *http.Request) {
 	}
 	defer resp.Body.Close()
 }
-

@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "database-foundation/03.01-open-the-store.md",
+                "file": "database-foundation/07.05.06-games-queries.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "03.01-open-the-store"
+              "title": "07.05.06-games-queries"
             }
           }
         ]
@@ -187,6 +187,8 @@
   },
   "active": "a9fa042b239d470a",
   "lastOpenFiles": [
+    "database-foundation/05.04-games-migration.md",
+    "database-foundation/03.01-open-the-store.md",
     "project-rollcall.md"
   ]
 }
